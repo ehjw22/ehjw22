@@ -1,8 +1,8 @@
 # Profile art
 
-Python standard library only. The icon files are already in `assets/icons`.
+Python standard library only.
 
-Stack marks are [Simple Icons](https://simpleicons.org) (CC0), except Matplotlib, which is the [Devicon](https://devicon.dev) logo (MIT).
+The README also pulls live cards from GitHub Readme Stats, streak-stats, Skill Icons, and Shields. Those are not generated here.
 
 ## The year graph
 
@@ -21,13 +21,13 @@ In the `ehjw22/ehjw22` repository, set **Settings, Actions, General, Workflow pe
 
 You can also run it from the **Actions** tab (`workflow_dispatch`).
 
-## Hero and stack
+## Hero
 
 ```bash
 python scripts/generate_art.py
 ```
 
-Rewrites `assets/hero-*.svg` and `assets/stack-*.svg`. No network.
+Rewrites `assets/hero-*.svg`. No network.
 
 ## Local preview
 
@@ -35,4 +35,4 @@ Rewrites `assets/hero-*.svg` and `assets/stack-*.svg`. No network.
 python scripts/generate_preview.py --open
 ```
 
-Writes `preview.html` at the repo root (gitignored) and opens it. **Light**, **Dark**, and **System** swap the same SVG pairs the profile uses.
+Writes `preview.html` at the repo root (gitignored) and opens it. The live stat cards need the network. **Light**, **Dark**, and **System** swap the hero and the year graph.

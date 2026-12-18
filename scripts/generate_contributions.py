@@ -32,22 +32,22 @@ UA = "ehjw22-profile-readme"
 
 THEMES = {
     "dark": {
-        "bg": "#05040c",
-        "ink": "#e9fbff",
-        "muted": "#93a0bd",
-        "line": "#ff2bd6",
-        "ice": "#f6f25a",
-        "levels": ["#161326", "#123044", "#0b6e86", "#00e5ff", "#ff2bd6"],
-        "scan": "#00f0ff",
+        "bg": "#0c0e13",
+        "ink": "#f4f6fb",
+        "muted": "#8b93a7",
+        "line": "#7ec8e3",
+        "ice": "#f4f6fb",
+        "levels": ["#1a2030", "#243448", "#3d6480", "#7ec8e3", "#e7f3f8"],
+        "scan": "#7ec8e3",
     },
     "light": {
-        "bg": "#f4f7fb",
-        "ink": "#10131c",
-        "muted": "#445066",
-        "line": "#c40078",
-        "ice": "#8a6400",
-        "levels": ["#e4e9f4", "#c5e7ee", "#5ec8d6", "#0aa0b4", "#c40078"],
-        "scan": "#007c8c",
+        "bg": "#f6f7f9",
+        "ink": "#12141a",
+        "muted": "#5c6578",
+        "line": "#0b6f8a",
+        "ice": "#12141a",
+        "levels": ["#e6eaf1", "#c5d5e0", "#8fb4c6", "#3d8eaa", "#0b6f8a"],
+        "scan": "#0b6f8a",
     },
 }
 
@@ -237,7 +237,7 @@ def build_year(days: list[dict], theme: str, user: str, generated: dt.date) -> s
 
     parts = [
         f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>',
-        f'<text x="36" y="36" font-family="{FONT}" font-size="13" letter-spacing="3" font-weight="700" fill="{t["line"]}">SIGNAL LOG</text>',
+        f'<text x="36" y="36" font-family="{FONT}" font-size="13" letter-spacing="2.4" font-weight="600" fill="{t["line"]}">LAST 12 MONTHS</text>',
         f'<text x="36" y="60" font-family="{FONT}" font-size="15" fill="{t["muted"]}">'
         f'{escape(user)} · {active} days · current run {streak} day{"s" if streak != 1 else ""} · drawn {generated.isoformat()}</text>',
         f'<text x="{W - 36}" y="36" text-anchor="end" font-family="{FONT}" font-size="13" letter-spacing="2" fill="{t["muted"]}">COMMITS</text>',
@@ -329,7 +329,7 @@ def build_year(days: list[dict], theme: str, user: str, generated: dt.date) -> s
 
     parts.append(
         f'<text x="36" y="{H - 18}" font-family="{FONT}" font-size="12" fill="{t["muted"]}">'
-        f'The light walks every day, down one week and up the next, then starts again.</text>'
+        f'A light walks every day, down one week and up the next, then starts again.</text>'
     )
     kx = W - 36 - 5 * 16
     parts.append(f'<text x="{kx - 8}" y="{H - 18}" text-anchor="end" font-family="{FONT}" font-size="11" fill="{t["muted"]}">Less</text>')

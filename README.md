@@ -1,67 +1,88 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"/>
-    <img src="assets/hero-dark.svg" width="100%" alt="Evan Huang. Diploma in IT, AI and Analytics at Singapore Polytechnic, on the SPOT programme. A radar locks onto 2027. Software engineering internship from March 2027."/>
+    <img src="assets/hero-dark.svg" width="100%" alt="Evan Huang. Diploma in IT, AI and Analytics at Singapore Polytechnic, SPOT, year 2. Open to a software engineering internship from March 2027."/>
   </picture>
 </p>
 
-Year 2 at Singapore Polytechnic, Diploma in IT (AI and Analytics), on the SPOT programme. I like full-stack work, data, and building around LLMs. Next up: a software engineering internship from March 2027.
+Year 2 at Singapore Polytechnic, Diploma in IT (AI and Analytics), on the SPOT programme. I build full-stack products and data projects. I am looking for a software engineering internship from March 2027.
 
-## Case files
+## Work
 
-<details>
-<summary><b>Wellness App</b> / Node.js, Express, MySQL, JWT</summary>
-<p>A wellness game: finish challenges, earn points, grow a virtual garden. Node.js and Express in front of MySQL, with JWT authentication.</p>
-<p><a href="https://github.com/ehjw22/bedCA2">ehjw22/bedCA2</a></p>
-</details>
+### Wellness App
 
-<details>
-<summary><b>Restaurant Ordering</b> / PostgreSQL, Prisma</summary>
-<p>Catalogue, cart, checkout, and an admin order board. Session login with bcrypt, role checks, and discounts. Node.js, Express, PostgreSQL, Prisma.</p>
-<p><a href="https://github.com/ehjw22/e-commerceWebsite">ehjw22/e-commerceWebsite</a></p>
-</details>
+Node.js, Express, MySQL, JWT. A wellness game: finish challenges, earn points, and grow a virtual garden.
 
-<details>
-<summary><b>SP Scream Fest</b> / 24 Oct 2026, not a solo build</summary>
-<p>The night-of site for Singapore Polytechnic's Scream Fest: live wait times, a campus map, stamp cards, and mini-games. JWT in HttpOnly cookies, bcrypt, CSRF checks, rate limiting, and Supabase row-level security.</p>
-<p><a href="https://github.com/ehjw22/halloween">Code</a> · <a href="https://halloweentest.vercel.app">Live site</a></p>
-</details>
+[ehjw22/bedCA2](https://github.com/ehjw22/bedCA2)
 
-<details>
-<summary><b>Degree Pathways</b> / pandas, NumPy, Matplotlib, UiPath</summary>
-<p>A group project that ranks Singapore degree pathways on salary, growth, and job security, using Graduate Employment Survey and Ministry of Manpower data. Five datasets joined in pandas, charted with Matplotlib and Seaborn, collection automated in UiPath.</p>
-<p><a href="https://github.com/ehjw22/sg-degree-pathway-analysis">ehjw22/sg-degree-pathway-analysis</a></p>
-</details>
+### Restaurant Ordering
 
-<details>
-<summary><b>Igniters</b> / OCBC Ignite, team of 4, 21 Nov 2026</summary>
-<p>Shortlisted to represent SP. A banking app whose layout and type adapt for older or dyslexic users, with a Gemini assistant for PIN-checked transfers and scam warnings. On Vercel, with 83 automated tests.</p>
-<p><a href="https://igniters-adaptive.vercel.app">Live demo</a></p>
-</details>
+Node.js, Express, PostgreSQL, Prisma. Catalogue, cart, and checkout, plus an admin board. Session login with bcrypt, role checks, and discounts.
 
-<details>
-<summary><b>Alongside the course</b></summary>
-<p>Treasurer of the School of Computing Club. Before that, the club's admin subcommittee and the Students' Union finance subcommittee. Coached coding and robotics at RoboThink from February 2025 to July 2026.</p>
-</details>
+[ehjw22/e-commerceWebsite](https://github.com/ehjw22/e-commerceWebsite)
 
-## Stack
+### SP Scream Fest
 
-Real marks, not typed labels. Simple Icons for most of them. Matplotlib is the Devicon mark.
+24 October 2026. Not a solo build. The night-of site for Singapore Polytechnic: live wait times, a campus map, stamp cards, and mini-games. JWT in HttpOnly cookies, bcrypt, CSRF checks, rate limiting, and Supabase row-level security.
+
+[Code](https://github.com/ehjw22/halloween) · [Live site](https://halloweentest.vercel.app)
+
+### Degree Pathways
+
+pandas, NumPy, Matplotlib, Seaborn, UiPath. A group project that ranks Singapore degree pathways on salary, growth, and job security, using Graduate Employment Survey and Ministry of Manpower data.
+
+[ehjw22/sg-degree-pathway-analysis](https://github.com/ehjw22/sg-degree-pathway-analysis)
+
+### Igniters
+
+OCBC Ignite, team of 4, 21 November 2026. Shortlisted to represent SP. A banking app whose layout and type adapt for older or dyslexic users, with a Gemini assistant for PIN-checked transfers and scam warnings. 83 automated tests.
+
+[Live demo](https://igniters-adaptive.vercel.app)
+
+### Also
+
+Treasurer of the School of Computing Club. Before that, the club admin subcommittee and the Students' Union finance subcommittee. Coached coding and robotics at RoboThink from February 2025 to July 2026.
+
+## Tools
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg"/>
-    <img src="assets/stack-dark.svg" width="100%" alt="Logos for Python, JavaScript, Node.js, Express, PostgreSQL, MySQL, Prisma, Supabase, Vercel, Git, pandas, NumPy, Matplotlib, scikit-learn, and UiPath."/>
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,js,nodejs,express,mysql,postgres,prisma,supabase,vercel,git&perline=10&theme=light"/>
+    <img src="https://skillicons.dev/icons?i=py,js,nodejs,express,mysql,postgres,prisma,supabase,vercel,git&perline=10&theme=dark" alt="Python, JavaScript, Node.js, Express, MySQL, PostgreSQL, Prisma, Supabase, Vercel, and Git"/>
   </picture>
 </p>
 
-## Signal log
+Also pandas, NumPy, Matplotlib, scikit-learn, and UiPath.
 
-Every day of the last twelve months. A bar sweeps the whole grid, and a comet runs the full year, down one week and up the next, then back to the start. The heavy days pulse. Redrawn daily.
+## Activity
+
+<table>
+<tr>
+<td width="58%">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=ehjw22&show_icons=true&hide_border=true&bg_color=f6f7f9&title_color=0b6f8a&icon_color=0b6f8a&text_color=12141a&ring_color=0b6f8a"/>
+  <img src="https://github-readme-stats.vercel.app/api?username=ehjw22&show_icons=true&hide_border=true&bg_color=0c0e13&title_color=7ec8e3&icon_color=7ec8e3&text_color=f4f6fb&ring_color=7ec8e3" width="100%" alt="GitHub stats for ehjw22"/>
+</picture>
+</td>
+<td width="42%">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=ehjw22&hide_border=true&background=F6F7F9&stroke=0B6F8A&ring=0B6F8A&fire=0B6F8A&currStreakNum=12141A&currStreakLabel=0B6F8A&sideNums=12141A&sideLabels=5C6578&dates=5C6578"/>
+  <img src="https://streak-stats.demolab.com?user=ehjw22&hide_border=true&background=0C0E13&stroke=7EC8E3&ring=7EC8E3&fire=7EC8E3&currStreakNum=F4F6FB&currStreakLabel=7EC8E3&sideNums=F4F6FB&sideLabels=8B93A7&dates=8B93A7" width="100%" alt="Contribution streak for ehjw22"/>
+</picture>
+</td>
+</tr>
+</table>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=ehjw22&layout=compact&hide_border=true&langs_count=8&bg_color=f6f7f9&title_color=0b6f8a&text_color=12141a"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ehjw22&layout=compact&hide_border=true&langs_count=8&bg_color=0c0e13&title_color=7ec8e3&text_color=f4f6fb" width="100%" alt="Most used languages on ehjw22"/>
+</picture>
+
+The chart below is the same year, drawn as a grid. A bar crosses it, and a light walks every day, down one week and up the next.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="assets/year-light.svg"/>
-    <img src="assets/year-dark.svg" width="100%" alt="A year of GitHub contributions. Cyan days, magenta peaks. A scanner crosses every week and a light walks every day."/>
+    <img src="assets/year-dark.svg" width="100%" alt="Last 12 months of GitHub contributions. A light walks every day across the full grid."/>
   </picture>
 </p>
