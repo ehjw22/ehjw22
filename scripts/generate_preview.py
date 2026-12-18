@@ -271,12 +271,12 @@ def build_page(body_html: str) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Line 22 profile preview</title>
+  <title>Profile preview</title>
   <style>{GITHUB_CSS}</style>
 </head>
 <body>
   <div class="preview-bar" role="toolbar" aria-label="Preview theme">
-    <strong>Line 22 preview</strong>
+    <strong>Profile preview</strong>
     <span style="color: var(--muted)">(local only — not on GitHub)</span>
     <button type="button" data-preview-mode="light" aria-pressed="false">Light</button>
     <button type="button" data-preview-mode="dark" aria-pressed="false">Dark</button>

@@ -1,4 +1,4 @@
-name: Update traffic control
+name: Update the year graph
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: traffic-control
+  group: year-graph
   cancel-in-progress: true
 
 jobs:
@@ -25,20 +25,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Redraw the traffic-control SVGs
+      - name: Redraw the year graph
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ehjw22
         run: python scripts/generate_contributions.py --user ehjw22 --out-dir assets
 
-      - name: Commit if the diagram changed
+      - name: Commit if the graph changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/traffic-dark.svg assets/traffic-light.svg
+          git add assets/year-dark.svg assets/year-light.svg
           if git diff --cached --quiet; then
-            echo "No changes to the traffic-control diagram."
+            echo "No changes to the year graph."
             exit 0
           fi
-          git commit -m "Update Line 22 traffic control"
+          git commit -m "Update the year graph"
           git push
