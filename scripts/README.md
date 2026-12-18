@@ -2,7 +2,7 @@
 
 Python standard library only.
 
-The README also pulls live cards from GitHub Readme Stats, streak-stats, Skill Icons, and Shields. Those are not generated here.
+The tools row in the README is a Skill Icons image. It is not generated here.
 
 ## The year graph
 

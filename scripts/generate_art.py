@@ -30,53 +30,49 @@ THEMES = {
 
 def build_hero(theme: str) -> str:
     t = THEMES[theme]
-    W, H = 1200, 480
-    facts = [
-        ("01", "School", "Singapore Polytechnic"),
-        ("02", "Programme", "SPOT, Year 2"),
-        ("03", "Next", "Internship, March 2027"),
-    ]
+    W, H = 1200, 440
+    works = ["Wellness App", "Restaurant Ordering", "SP Scream Fest", "Degree Pathways"]
     cols = []
-    for i, (num, label, value) in enumerate(facts):
-        x = 64 + i * 360
+    for i, name in enumerate(works):
+        x = 64 + i * 280
         cols.append(
-            f'<text x="{x}" y="392" font-family="{MONO}" font-size="12" fill="{t["accent"]}">{num}</text>'
-            f'<text x="{x + 36}" y="392" font-family="{MONO}" font-size="12" letter-spacing="1.4" fill="{t["muted"]}">{escape(label.upper())}</text>'
-            f'<text x="{x}" y="424" font-family="{FONT}" font-size="18" font-weight="600" fill="{t["ink"]}">{escape(value)}</text>'
+            f'<text x="{x}" y="360" font-family="{MONO}" font-size="12" fill="{t["accent"]}">0{i + 1}</text>'
+            f'<text x="{x}" y="392" font-family="{FONT}" font-size="18" font-weight="600" fill="{t["ink"]}">{escape(name)}</text>'
         )
         if i:
-            cols.append(f'<line x1="{x - 28}" y1="372" x2="{x - 28}" y2="432" stroke="{t["line"]}"/>')
-    phrase = "Open to a software engineering internship from March 2027"
-    return f'''<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evan Huang. Diploma in IT, AI and Analytics, Singapore Polytechnic. Open to a software engineering internship from March 2027.">
+            cols.append(f'<line x1="{x - 24}" y1="340" x2="{x - 24}" y2="400" stroke="{t["line"]}"/>')
+    phrase = "Full-stack products and data projects"
+    return f'''<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evan Huang. Year 2, Diploma in IT, AI and Analytics, Singapore Polytechnic. Full-stack products and data projects.">
   <rect width="{W}" height="{H}" fill="{t['bg']}"/>
   <rect x="28" y="28" width="{W - 56}" height="{H - 56}" fill="none" stroke="{t['line']}"/>
-  <line x1="64" y1="72" x2="220" y2="72" stroke="{t['accent']}" stroke-width="2">
-    <animate attributeName="x2" values="64;220;220" keyTimes="0;0.35;1" dur="2.8s" fill="freeze" repeatCount="1"/>
+  <line x1="64" y1="68" x2="64" y2="68" stroke="{t['accent']}" stroke-width="2">
+    <animate attributeName="x2" values="64;196;196" keyTimes="0;0.4;1" dur="2.4s" fill="freeze"/>
   </line>
-  <text x="64" y="100" font-family="{MONO}" font-size="13" letter-spacing="2.6" fill="{t['muted']}">SINGAPORE POLYTECHNIC</text>
-  <text x="64" y="188" font-family="{FONT}" font-size="64" font-weight="600" fill="{t['ink']}">Evan Huang</text>
-  <text x="64" y="232" font-family="{FONT}" font-size="22" fill="{t['muted']}">Diploma in IT, AI and Analytics</text>
-  <text x="64" y="268" font-family="{MONO}" font-size="14" fill="{t['accent']}">Year 2  ·  SPOT  ·  April 2025 to April 2028</text>
+  <text x="64" y="96" font-family="{MONO}" font-size="13" letter-spacing="2.4" fill="{t['muted']}">SINGAPORE POLYTECHNIC</text>
+  <text x="64" y="176" font-family="{FONT}" font-size="64" font-weight="600" fill="{t['ink']}">Evan Huang</text>
+  <text x="64" y="216" font-family="{FONT}" font-size="22" fill="{t['muted']}">Diploma in IT, AI and Analytics</text>
+  <text x="64" y="250" font-family="{MONO}" font-size="14" fill="{t['accent']}">Year 2  ·  April 2025 to April 2028</text>
   <defs>
     <clipPath id="{theme}-type">
-      <rect x="64" y="292" height="32" width="0">
-        <animate attributeName="width" from="0" to="560" dur="2.6s" begin="0.4s" fill="freeze"/>
+      <rect x="64" y="268" height="28" width="0">
+        <animate attributeName="width" from="0" to="420" dur="2.2s" begin="0.35s" fill="freeze"/>
       </rect>
     </clipPath>
   </defs>
-  <text x="64" y="316" clip-path="url(#{theme}-type)" font-family="{FONT}" font-size="18" fill="{t['ink']}">{escape(phrase)}</text>
-  <rect x="64" y="300" width="2" height="20" fill="{t['accent']}">
-    <animate attributeName="x" from="64" to="620" dur="2.6s" begin="0.4s" fill="freeze"/>
-    <animate attributeName="opacity" values="1;0;1" dur="1s" begin="3s" repeatCount="indefinite"/>
+  <text x="64" y="290" clip-path="url(#{theme}-type)" font-family="{FONT}" font-size="18" fill="{t['ink']}">{escape(phrase)}</text>
+  <rect x="64" y="274" width="2" height="18" fill="{t['accent']}">
+    <animate attributeName="x" from="64" to="430" dur="2.2s" begin="0.35s" fill="freeze"/>
+    <animate attributeName="opacity" values="1;0;1" dur="1s" begin="2.6s" repeatCount="indefinite"/>
   </rect>
-  <line x1="64" y1="352" x2="{W - 64}" y2="352" stroke="{t['line']}"/>
+  <line x1="64" y1="324" x2="{W - 64}" y2="324" stroke="{t['line']}"/>
   {''.join(cols)}
   <g>
-    <line x1="1048" y1="120" x2="1048" y2="300" stroke="{t['line']}"/>
-    <circle cx="1048" cy="120" r="5" fill="{t['accent']}">
-      <animate attributeName="cy" values="120;300;120" dur="7s" repeatCount="indefinite"/>
+    <text x="1036" y="148" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="2.2" fill="{t['muted']}">YEAR</text>
+    <text x="1136" y="196" text-anchor="end" font-family="{FONT}" font-size="56" font-weight="600" fill="{t['ink']}">2</text>
+    <line x1="1008" y1="214" x2="1136" y2="214" stroke="{t['line']}"/>
+    <circle cx="1008" cy="214" r="4" fill="{t['accent']}">
+      <animate attributeName="cx" values="1008;1136;1008" dur="6s" repeatCount="indefinite"/>
     </circle>
-    <text x="1048" y="332" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="2" fill="{t['muted']}">2027</text>
   </g>
 </svg>
 '''

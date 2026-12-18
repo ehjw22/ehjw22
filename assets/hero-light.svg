@@ -1,32 +1,33 @@
-<svg width="1200" height="480" viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evan Huang. Diploma in IT, AI and Analytics, Singapore Polytechnic. Open to a software engineering internship from March 2027.">
-  <rect width="1200" height="480" fill="#f6f7f9"/>
-  <rect x="28" y="28" width="1144" height="424" fill="none" stroke="#d5dbe6"/>
-  <line x1="64" y1="72" x2="220" y2="72" stroke="#0b6f8a" stroke-width="2">
-    <animate attributeName="x2" values="64;220;220" keyTimes="0;0.35;1" dur="2.8s" fill="freeze" repeatCount="1"/>
+<svg width="1200" height="440" viewBox="0 0 1200 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evan Huang. Year 2, Diploma in IT, AI and Analytics, Singapore Polytechnic. Full-stack products and data projects.">
+  <rect width="1200" height="440" fill="#f6f7f9"/>
+  <rect x="28" y="28" width="1144" height="384" fill="none" stroke="#d5dbe6"/>
+  <line x1="64" y1="68" x2="64" y2="68" stroke="#0b6f8a" stroke-width="2">
+    <animate attributeName="x2" values="64;196;196" keyTimes="0;0.4;1" dur="2.4s" fill="freeze"/>
   </line>
-  <text x="64" y="100" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="2.6" fill="#5c6578">SINGAPORE POLYTECHNIC</text>
-  <text x="64" y="188" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="64" font-weight="600" fill="#12141a">Evan Huang</text>
-  <text x="64" y="232" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#5c6578">Diploma in IT, AI and Analytics</text>
-  <text x="64" y="268" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#0b6f8a">Year 2  ·  SPOT  ·  April 2025 to April 2028</text>
+  <text x="64" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="2.4" fill="#5c6578">SINGAPORE POLYTECHNIC</text>
+  <text x="64" y="176" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="64" font-weight="600" fill="#12141a">Evan Huang</text>
+  <text x="64" y="216" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#5c6578">Diploma in IT, AI and Analytics</text>
+  <text x="64" y="250" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#0b6f8a">Year 2  ·  April 2025 to April 2028</text>
   <defs>
     <clipPath id="light-type">
-      <rect x="64" y="292" height="32" width="0">
-        <animate attributeName="width" from="0" to="560" dur="2.6s" begin="0.4s" fill="freeze"/>
+      <rect x="64" y="268" height="28" width="0">
+        <animate attributeName="width" from="0" to="420" dur="2.2s" begin="0.35s" fill="freeze"/>
       </rect>
     </clipPath>
   </defs>
-  <text x="64" y="316" clip-path="url(#light-type)" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#12141a">Open to a software engineering internship from March 2027</text>
-  <rect x="64" y="300" width="2" height="20" fill="#0b6f8a">
-    <animate attributeName="x" from="64" to="620" dur="2.6s" begin="0.4s" fill="freeze"/>
-    <animate attributeName="opacity" values="1;0;1" dur="1s" begin="3s" repeatCount="indefinite"/>
+  <text x="64" y="290" clip-path="url(#light-type)" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" fill="#12141a">Full-stack products and data projects</text>
+  <rect x="64" y="274" width="2" height="18" fill="#0b6f8a">
+    <animate attributeName="x" from="64" to="430" dur="2.2s" begin="0.35s" fill="freeze"/>
+    <animate attributeName="opacity" values="1;0;1" dur="1s" begin="2.6s" repeatCount="indefinite"/>
   </rect>
-  <line x1="64" y1="352" x2="1136" y2="352" stroke="#d5dbe6"/>
-  <text x="64" y="392" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#0b6f8a">01</text><text x="100" y="392" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="1.4" fill="#5c6578">SCHOOL</text><text x="64" y="424" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="600" fill="#12141a">Singapore Polytechnic</text><text x="424" y="392" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#0b6f8a">02</text><text x="460" y="392" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="1.4" fill="#5c6578">PROGRAMME</text><text x="424" y="424" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="600" fill="#12141a">SPOT, Year 2</text><line x1="396" y1="372" x2="396" y2="432" stroke="#d5dbe6"/><text x="784" y="392" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#0b6f8a">03</text><text x="820" y="392" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="1.4" fill="#5c6578">NEXT</text><text x="784" y="424" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="600" fill="#12141a">Internship, March 2027</text><line x1="756" y1="372" x2="756" y2="432" stroke="#d5dbe6"/>
+  <line x1="64" y1="324" x2="1136" y2="324" stroke="#d5dbe6"/>
+  <text x="64" y="360" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#0b6f8a">01</text><text x="64" y="392" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="600" fill="#12141a">Wellness App</text><text x="344" y="360" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#0b6f8a">02</text><text x="344" y="392" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="600" fill="#12141a">Restaurant Ordering</text><line x1="320" y1="340" x2="320" y2="400" stroke="#d5dbe6"/><text x="624" y="360" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#0b6f8a">03</text><text x="624" y="392" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="600" fill="#12141a">SP Scream Fest</text><line x1="600" y1="340" x2="600" y2="400" stroke="#d5dbe6"/><text x="904" y="360" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#0b6f8a">04</text><text x="904" y="392" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="600" fill="#12141a">Degree Pathways</text><line x1="880" y1="340" x2="880" y2="400" stroke="#d5dbe6"/>
   <g>
-    <line x1="1048" y1="120" x2="1048" y2="300" stroke="#d5dbe6"/>
-    <circle cx="1048" cy="120" r="5" fill="#0b6f8a">
-      <animate attributeName="cy" values="120;300;120" dur="7s" repeatCount="indefinite"/>
+    <text x="1036" y="148" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="2.2" fill="#5c6578">YEAR</text>
+    <text x="1136" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="56" font-weight="600" fill="#12141a">2</text>
+    <line x1="1008" y1="214" x2="1136" y2="214" stroke="#d5dbe6"/>
+    <circle cx="1008" cy="214" r="4" fill="#0b6f8a">
+      <animate attributeName="cx" values="1008;1136;1008" dur="6s" repeatCount="indefinite"/>
     </circle>
-    <text x="1048" y="332" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="2" fill="#5c6578">2027</text>
   </g>
 </svg>
