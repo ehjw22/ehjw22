@@ -111,7 +111,11 @@ def build_hero(theme: str) -> str:
             f'stroke="{color}" stroke-width="1.2"/>'
         )
         if i % 3 == 0:
-            skyline.append(f'<rect x="{sx + 8}" y="{560 - h + 10}" width="8" height="6" fill="{t["yellow"]}" opacity="0.85"/>')
+            skyline.append(
+                f'<rect x="{sx + 8}" y="{560 - h + 10}" width="8" height="6" fill="{t["yellow"]}">'
+                f'<animate attributeName="opacity" values="0.15;1;0.15;1;0.2" dur="{0.7 + (i % 5) * 0.25:.2f}s" repeatCount="indefinite"/>'
+                f"</rect>"
+            )
         sx += 70
     rings = []
     for r in (radius, 112, 58):
@@ -137,6 +141,46 @@ def build_hero(theme: str) -> str:
             f'<path d="M {x + sxn * 28},{y} H {x} V {y + syn * 28}" fill="none" stroke="{t["cyan"]}" stroke-width="2"/>'
         )
     ticker = "FULL STACK  //  DATA  //  LLMS  //  PYTHON  //  NODE  //  INTERNSHIP FROM MARCH 2027  //  "
+    rain_chars = "01ABCDEFXYZ#$アイウエオカキク"
+    rain = []
+    for i, x in enumerate((18, 1096, 1124, 1152)):
+        col = "".join(f'<tspan x="{x}" dy="15">{rain_chars[(i * 3 + n) % len(rain_chars)]}</tspan>' for n in range(28))
+        rain.append(
+            f'<text font-family="{MONO}" font-size="12" fill="{t["cyan"]}" opacity="0.45">{col}'
+            f'<animateTransform attributeName="transform" type="translate" from="0 -180" to="0 220" '
+            f'dur="{5 + i}s" repeatCount="indefinite"/>'
+            f"</text>"
+        )
+    bars = []
+    for i in range(7):
+        dur = 0.55 + (i % 4) * 0.12
+        bars.append(
+            f'<rect x="{598 + i * 16}" width="8" fill="{t["cyan"] if i % 2 == 0 else t["magenta"]}">'
+            f'<animate attributeName="y" values="400;352;388;360;400" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="height" values="12;60;24;52;12" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+            f"</rect>"
+        )
+    phrases = (
+        "full-stack  /  data  /  LLMs",
+        "SPOT  /  Singapore Polytechnic",
+        "internship from March 2027",
+    )
+    typing = []
+    for i, phrase in enumerate(phrases):
+        typing.append(
+            f'<clipPath id="{theme}-type-{i}">'
+            f'<rect x="84" y="352" height="28" width="0">'
+            f'<animate attributeName="width" values="0;430;430;0" keyTimes="0;0.18;0.30;0.33" '
+            f'dur="13.5s" begin="{i * 4.5}s" repeatCount="indefinite"/>'
+            f"</rect></clipPath>"
+        )
+        typing.append(
+            f'<text x="84" y="372" clip-path="url(#{theme}-type-{i})" font-family="{MONO}" font-size="15" fill="{t["cyan"]}" opacity="0">'
+            f'{escape(phrase)}'
+            f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.30;0.33" '
+            f'dur="13.5s" begin="{i * 4.5}s" repeatCount="indefinite"/>'
+            f"</text>"
+        )
     return f'''<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evan Huang. Diploma in IT, AI and Analytics, Singapore Polytechnic. Software engineering internship from March 2027.">
   <defs>
     <linearGradient id="{theme}-bg" x1="0" y1="0" x2="1" y2="1">
@@ -149,19 +193,37 @@ def build_hero(theme: str) -> str:
     </linearGradient>
     <filter id="{theme}-glow"><feGaussianBlur stdDeviation="8"/></filter>
     <clipPath id="{theme}-tick"><rect x="36" y="632" width="1128" height="32"/></clipPath>
+    {''.join(p for p in typing if p.startswith("<clipPath"))}
   </defs>
   <rect width="{W}" height="{H}" fill="url(#{theme}-bg)"/>
+  <g opacity="0.35">{''.join(rain)}</g>
   <g opacity="0.55">{''.join(grid)}</g>
   <g>{''.join(floor)}</g>
-  <rect x="0" y="0" width="{W}" height="18" fill="{t['cyan']}" opacity="0.16">
-    <animate attributeName="y" from="0" to="{H}" dur="5.5s" repeatCount="indefinite"/>
+  <rect x="0" y="0" width="{W}" height="16" fill="{t['cyan']}" opacity="0.18">
+    <animate attributeName="y" from="0" to="{H}" dur="4.6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="0" y="0" width="{W}" height="8" fill="{t['magenta']}" opacity="0.16">
+    <animate attributeName="y" from="{H}" to="0" dur="7.2s" repeatCount="indefinite"/>
   </rect>
   <g>{''.join(skyline)}</g>
   <rect x="0" y="520" width="{W}" height="160" fill="url(#{theme}-fade)"/>
   <g>{''.join(rings)}</g>
+  <circle cx="{cx}" cy="{cy}" r="24" fill="none" stroke="{t['cyan']}" stroke-width="1.4">
+    <animate attributeName="r" values="24;{radius + 16}" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="{cx}" cy="{cy}" r="24" fill="none" stroke="{t['magenta']}" stroke-width="1.4">
+    <animate attributeName="r" values="24;{radius + 16}" dur="3.2s" begin="-1.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.65;0" dur="3.2s" begin="-1.6s" repeatCount="indefinite"/>
+  </circle>
+  <g>
+    <circle cx="{cx}" cy="{cy}" r="140" fill="none" stroke="{t['magenta']}" stroke-width="1.2" stroke-dasharray="3 9" stroke-opacity="0.8">
+      <animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="16s" repeatCount="indefinite"/>
+    </circle>
+  </g>
   <g opacity="0.9">
     <path d="M {cx},{cy} L {cx},{cy - radius} A {radius},{radius} 0 0 1 {cx + radius},{cy} Z" fill="{t['cyan']}" opacity="0.22">
-      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="7s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="6s" repeatCount="indefinite"/>
     </path>
   </g>
   <circle cx="{cx}" cy="{cy}" r="4" fill="{t['yellow']}"/>
@@ -192,9 +254,10 @@ def build_hero(theme: str) -> str:
     <rect x="60" y="278" width="520" height="118" fill="{t['panel']}" fill-opacity="0.88" stroke="{t['magenta']}" stroke-width="1.4"/>
     <rect x="60" y="278" width="6" height="118" fill="{t['magenta']}"/>
     <text x="84" y="312" font-family="{MONO}" font-size="12" letter-spacing="2.2" fill="{t['magenta']}">OPEN CHANNEL</text>
-    <text x="84" y="348" font-family="{FONT}" font-size="22" font-weight="700" fill="{t['ink']}">Software engineering internship</text>
-    <text x="84" y="376" font-family="{MONO}" font-size="16" fill="{t['cyan']}">FROM MARCH 2027</text>
+    <text x="84" y="344" font-family="{FONT}" font-size="20" font-weight="700" fill="{t['ink']}">Software engineering internship</text>
+    {''.join(p for p in typing if p.startswith("<text"))}
   </g>
+  <g>{''.join(bars)}</g>
   <g clip-path="url(#{theme}-tick)" font-family="{MONO}" font-size="14" letter-spacing="2.2" fill="{t['cyan']}">
     <g>
       <text x="0" y="654">{ticker}</text>
@@ -235,12 +298,19 @@ def build_stack(theme: str) -> str:
         ly = py + (plate - logo) / 2
         parts.append(
             f'<g>'
-            f'<rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="10" fill="{t["panel"]}" stroke="{stroke}" stroke-width="1.4"/>'
+            f'<rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="10" fill="{t["panel"]}" stroke="{stroke}" stroke-width="1.4">'
+            f'<animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="2.2s" begin="{i * 0.12:.2f}s" repeatCount="indefinite"/>'
+            f"</rect>"
             f'<rect x="{px:.1f}" y="{py:.1f}" width="{plate}" height="{plate}" rx="8" fill="{t["plate"]}"/>'
             f'{_logo(slug, fill, lx, ly, logo)}'
             f'<text x="{x + card_w / 2:.1f}" y="{y + 128}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{t["ink"]}">{escape(label)}</text>'
             f"</g>"
         )
+    parts.append(
+        f'<rect x="0" y="0" width="{width}" height="16" fill="{t["cyan"]}" opacity="0.13" pointer-events="none">'
+        f'<animate attributeName="y" from="0" to="{height}" dur="3.4s" repeatCount="indefinite"/>'
+        f"</rect>"
+    )
     labels = ", ".join(label for _, label, _ in STACK)
     return (
         f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg" role="img" '

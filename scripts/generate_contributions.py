@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -274,13 +275,18 @@ def build_year(days: list[dict], theme: str, user: str, generated: dt.date) -> s
             x = margin_l + w * cell
             y = yy
             color = t["levels"][min(4, rec["level"])]
+            pulse = ""
+            if rec["level"] >= 4:
+                pulse = '<animate attributeName="opacity" values="1;0.35;1" dur="1.3s" repeatCount="indefinite"/>'
             parts.append(
                 f'<rect x="{x:.2f}" y="{y}" width="{cell_w:.2f}" height="{cell_h}" rx="3" fill="{color}">'
-                f'<title>{rec["date"]}: {rec["count"]} contribution{"s" if rec["count"] != 1 else ""}</title></rect>'
+                f'<title>{rec["date"]}: {rec["count"]} contribution{"s" if rec["count"] != 1 else ""}</title>{pulse}</rect>'
             )
             if rec["date"] == generated.isoformat():
                 parts.append(
-                    f'<rect x="{x - 1.5:.2f}" y="{y - 1.5}" width="{cell_w + 3:.2f}" height="{cell_h + 3}" rx="4" fill="none" stroke="{t["ice"]}" stroke-width="1.4"/>'
+                    f'<rect x="{x - 1.5:.2f}" y="{y - 1.5}" width="{cell_w + 3:.2f}" height="{cell_h + 3}" rx="4" fill="none" stroke="{t["ice"]}" stroke-width="1.6">'
+                    f'<animate attributeName="stroke-opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/>'
+                    f"</rect>"
                 )
             # Snake goes down a column, then up the next, so it leaves column 1 immediately.
             order = r if w % 2 == 0 else 6 - r
@@ -288,23 +294,35 @@ def build_year(days: list[dict], theme: str, user: str, generated: dt.date) -> s
 
     snake.sort()
     d = f'M {snake[0][2]:.1f},{snake[0][3]:.1f}'
+    length = 0.0
+    px, py = snake[0][2], snake[0][3]
     for _, _, x, y in snake[1:]:
+        length += math.hypot(x - px, y - py)
         d += f' L {x:.1f},{y:.1f}'
+        px, py = x, y
+    trail = max(80.0, min(260.0, length * 0.045))
 
     parts.append(f'<path id="{theme}-walk" d="{d}" fill="none"/>')
+    for begin, color in (("0s", t["scan"]), ("-12s", t["line"])):
+        parts.append(
+            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="3.5" stroke-linecap="round" '
+            f'stroke-dasharray="{trail:.1f} {max(1.0, length - trail):.1f}">'
+            f'<animate attributeName="stroke-dashoffset" from="0" to="-{length:.1f}" dur="24s" begin="{begin}" repeatCount="indefinite"/>'
+            f"</path>"
+        )
     parts.append(
         f'<g>'
-        f'<rect x="{margin_l - 10:.1f}" y="{margin_t - 4}" width="24" height="{plot_h + 8}" fill="{t["scan"]}" opacity="0.07"/>'
-        f'<rect x="{margin_l:.1f}" y="{margin_t - 4}" width="2" height="{plot_h + 8}" fill="{t["scan"]}"/>'
-        f'<animateTransform attributeName="transform" type="translate" from="0 0" to="{span:.1f} 0" dur="18s" repeatCount="indefinite"/>'
+        f'<rect x="{margin_l - 18:.1f}" y="{margin_t - 6}" width="36" height="{plot_h + 12}" fill="{t["scan"]}" opacity="0.16"/>'
+        f'<rect x="{margin_l:.1f}" y="{margin_t - 6}" width="3" height="{plot_h + 12}" fill="{t["ink"]}"/>'
+        f'<animateTransform attributeName="transform" type="translate" from="0 0" to="{span:.1f} 0" dur="11s" repeatCount="indefinite"/>'
         f'</g>'
     )
-    for begin in ("0s", "-16s"):
+    for begin in ("0s", "-12s"):
         parts.append(
             f'<g>'
-            f'<circle r="8" fill="{t["line"]}" opacity="0.35" filter="url(#{theme}-glow)"/>'
-            f'<circle r="3.4" fill="{t["ink"]}"/>'
-            f'<animateMotion dur="32s" begin="{begin}" repeatCount="indefinite">'
+            f'<circle r="9" fill="{t["line"]}" opacity="0.45" filter="url(#{theme}-glow)"/>'
+            f'<circle r="3.6" fill="{t["ink"]}"/>'
+            f'<animateMotion dur="24s" begin="{begin}" repeatCount="indefinite" calcMode="linear">'
             f'<mpath href="#{theme}-walk" xlink:href="#{theme}-walk"/>'
             f'</animateMotion></g>'
         )

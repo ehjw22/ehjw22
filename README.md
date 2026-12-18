@@ -57,7 +57,7 @@ Real marks, not typed labels. Simple Icons for most of them. Matplotlib is the D
 
 ## Signal log
 
-Every day of the last twelve months. A bar sweeps the whole grid, and a light walks each day in turn, down one week, up the next, then back to the start. Redrawn daily.
+Every day of the last twelve months. A bar sweeps the whole grid, and a comet runs the full year, down one week and up the next, then back to the start. The heavy days pulse. Redrawn daily.
 
 <p align="center">
   <picture>
