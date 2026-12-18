@@ -277,7 +277,7 @@ def build_page(body_html: str) -> str:
 <body>
   <div class="preview-bar" role="toolbar" aria-label="Preview theme">
     <strong>Profile preview</strong>
-    <span style="color: var(--muted)">(local only — not on GitHub)</span>
+    <span style="color: var(--muted)">(local only, not on GitHub)</span>
     <button type="button" data-preview-mode="light" aria-pressed="false">Light</button>
     <button type="button" data-preview-mode="dark" aria-pressed="false">Dark</button>
     <button type="button" data-preview-mode="system" aria-pressed="true">System</button>

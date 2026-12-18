@@ -1,6 +1,8 @@
 # Profile art
 
-Python standard library only.
+Python standard library only. The icon files are already in `assets/icons`.
+
+Stack marks are [Simple Icons](https://simpleicons.org) (CC0), except Matplotlib, which is the [Devicon](https://devicon.dev) logo (MIT).
 
 ## The year graph
 
@@ -15,7 +17,7 @@ Writes `assets/year-dark.svg` and `assets/year-light.svg`.
 
 The daily Action (`.github/workflows/update-traffic-control.yml`) runs the same command and commits the SVGs when they change.
 
-In the `ehjw22/ehjw22` repository, set **Settings → Actions → General → Workflow permissions** to **Read and write permissions**, or the Action can redraw the files but cannot push.
+In the `ehjw22/ehjw22` repository, set **Settings, Actions, General, Workflow permissions** to **Read and write permissions**, or the Action can redraw the files but cannot push.
 
 You can also run it from the **Actions** tab (`workflow_dispatch`).
 

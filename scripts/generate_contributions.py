@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draw the last year of GitHub contributions as a field of light.
+"""Draw the last year of GitHub contributions as a cyberpunk signal log.
 
 Seven weekday rows, one column per week. A scanner crosses the full width,
-and a point walks every day in order — down a column, on to the next, then
-back to the start — instead of looping inside a single column.
+and a point walks every day in order, down a column, on to the next, then
+back to the start, instead of looping inside a single column.
 
 Usage:
   python scripts/generate_contributions.py --user ehjw22 --out-dir assets
@@ -31,22 +31,22 @@ UA = "ehjw22-profile-readme"
 
 THEMES = {
     "dark": {
-        "bg": "#090b10",
-        "ink": "#f4f1ea",
-        "muted": "#9aa3b5",
-        "line": "#ffb703",
-        "ice": "#7dd3fc",
-        "levels": ["#1a2230", "#3d3420", "#8a5a10", "#d4920a", "#ffb703"],
-        "scan": "#f4f1ea",
+        "bg": "#05040c",
+        "ink": "#e9fbff",
+        "muted": "#93a0bd",
+        "line": "#ff2bd6",
+        "ice": "#f6f25a",
+        "levels": ["#161326", "#123044", "#0b6e86", "#00e5ff", "#ff2bd6"],
+        "scan": "#00f0ff",
     },
     "light": {
-        "bg": "#f6f1e7",
-        "ink": "#141820",
-        "muted": "#5e6675",
-        "line": "#c47d00",
-        "ice": "#1d6a96",
-        "levels": ["#e7dfd0", "#f0ddb0", "#e2b34a", "#c47d00", "#8a4b00"],
-        "scan": "#141820",
+        "bg": "#f4f7fb",
+        "ink": "#10131c",
+        "muted": "#445066",
+        "line": "#c40078",
+        "ice": "#8a6400",
+        "levels": ["#e4e9f4", "#c5e7ee", "#5ec8d6", "#0aa0b4", "#c40078"],
+        "scan": "#007c8c",
     },
 }
 
@@ -236,7 +236,7 @@ def build_year(days: list[dict], theme: str, user: str, generated: dt.date) -> s
 
     parts = [
         f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>',
-        f'<text x="36" y="36" font-family="{FONT}" font-size="13" letter-spacing="3" font-weight="700" fill="{t["line"]}">THE YEAR</text>',
+        f'<text x="36" y="36" font-family="{FONT}" font-size="13" letter-spacing="3" font-weight="700" fill="{t["line"]}">SIGNAL LOG</text>',
         f'<text x="36" y="60" font-family="{FONT}" font-size="15" fill="{t["muted"]}">'
         f'{escape(user)} · {active} days · current run {streak} day{"s" if streak != 1 else ""} · drawn {generated.isoformat()}</text>',
         f'<text x="{W - 36}" y="36" text-anchor="end" font-family="{FONT}" font-size="13" letter-spacing="2" fill="{t["muted"]}">COMMITS</text>',
@@ -311,7 +311,7 @@ def build_year(days: list[dict], theme: str, user: str, generated: dt.date) -> s
 
     parts.append(
         f'<text x="36" y="{H - 18}" font-family="{FONT}" font-size="12" fill="{t["muted"]}">'
-        f'The light crosses every day of the year, then starts again.</text>'
+        f'The light walks every day, down one week and up the next, then starts again.</text>'
     )
     kx = W - 36 - 5 * 16
     parts.append(f'<text x="{kx - 8}" y="{H - 18}" text-anchor="end" font-family="{FONT}" font-size="11" fill="{t["muted"]}">Less</text>')

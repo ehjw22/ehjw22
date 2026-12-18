@@ -2,7 +2,7 @@ name: Update the year graph
 
 on:
   schedule:
-    # 00:17 SGT — after the calendar day in Singapore has rolled over
+    # 00:17 SGT, after the calendar day in Singapore has rolled over
     - cron: "17 16 * * *"
   workflow_dispatch:
 
